@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { WORKFLOW_STAGES, type WorkflowStage } from '../data/portfolio'
 import { CornerCrosshair } from './CornerCrosshair'
+import { DataMorph3D } from './DataMorph3D'
 import { MaskedReveal } from './MotionPrimitives'
-import { ProcessConstellation3D } from './ProcessConstellation3D'
 
 function WorkflowPulseRail({ animated }: { animated: boolean }) {
   return (
@@ -118,7 +118,8 @@ export function ApproachSection() {
         <CornerCrosshair className="hidden md:block absolute -bottom-[5.5px] -left-[5.5px]" />
         <CornerCrosshair className="hidden md:block absolute -bottom-[5.5px] -right-[5.5px]" />
 
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+          {/* Left Column — 4 Clickable Vertical Workflow Rows */}
           <div>
             <MaskedReveal>
               <p className="font-mono text-[11px] tracking-[0.06em] text-[#71717A]">
@@ -169,11 +170,9 @@ export function ApproachSection() {
             </div>
           </div>
 
-          <div className="lg:pt-14">
-            <ProcessConstellation3D
-              activeStage={activeStage}
-              onSelectStage={setActiveStage}
-            />
+          {/* Right Column — Tall Architectural 3D Morphing Data Architecture */}
+          <div>
+            <DataMorph3D activeStage={activeStage} />
           </div>
         </div>
       </div>
