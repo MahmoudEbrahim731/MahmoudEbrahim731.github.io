@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { MotionConfig } from 'framer-motion'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { NAV_LINKS, PROFILE, type CredentialItem } from './data/portfolio'
 import { ApproachSection } from './components/ApproachSection'
 import { CertificateModal } from './components/CertificateModal'
@@ -170,6 +171,7 @@ export function App() {
         />
 
         <Toast message={toastMessage} />
+        <SpeedInsights />
       </div>
     </MotionConfig>
   )
