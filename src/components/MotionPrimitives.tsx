@@ -259,15 +259,17 @@ function NumericCountUp({
   const ref = useRef<HTMLSpanElement | null>(null)
   const isInView = useInView(ref, { once: true, amount: 0.4 })
   const prefersReduced = useReducedMotion()
-  const [count, setCount] = useState<number>(() =>
-    prefersReduced || target === 0 ? target : 0,
-  )
+  const hasAnimatedRef = useRef(false)
+  // Always render the real final value in the initial DOM (never 0)
+  const [count, setCount] = useState<number>(target)
 
   useEffect(() => {
-    if (!isInView || prefersReduced || target === 0) return
+    if (!isInView || prefersReduced || target <= 1 || hasAnimatedRef.current) return
+    hasAnimatedRef.current = true
 
-    const controls = animate(0, target, {
-      duration: 0.9,
+    const startFrom = Math.max(1, Math.floor(target * 0.85))
+    const controls = animate(startFrom, target, {
+      duration: 0.55,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (latest) => {
         setCount(Math.round(latest))

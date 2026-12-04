@@ -3,8 +3,10 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowUpRight,
   Award,
+  BarChart3,
   Copy,
   FileDown,
+  FileSpreadsheet,
   Layers,
   Search,
   Terminal,
@@ -16,7 +18,7 @@ interface CommandAction {
   label: string
   hint: string
   keywords: string
-  icon: 'velt' | 'maren' | 'creds' | 'copy' | 'external' | 'cv'
+  icon: 'marketing' | 'excel' | 'velt' | 'maren' | 'creds' | 'copy' | 'external' | 'cv'
   run: () => void
 }
 
@@ -48,10 +50,32 @@ function CommandPaletteDialog({
         },
       },
       {
+        id: 'jump-marketing',
+        label: 'Jump to Retail Marketing Star Schema',
+        hint: 'Data & BI · 01',
+        keywords: 'sql power bi marketing star schema campaigns roas 1m rows',
+        icon: 'marketing',
+        run: () => {
+          document.getElementById('project-marketing-star-schema')?.scrollIntoView({ behavior: 'smooth' })
+          onClose()
+        },
+      },
+      {
+        id: 'jump-excel',
+        label: 'Jump to European QSR Sales Audit',
+        hint: 'Data & BI · 02',
+        keywords: 'excel qsr sales audit power query sumifs dashboard',
+        icon: 'excel',
+        run: () => {
+          document.getElementById('project-excel-sales-analysis')?.scrollIntoView({ behavior: 'smooth' })
+          onClose()
+        },
+      },
+      {
         id: 'jump-velt',
         label: 'Jump to Velt',
-        hint: 'Project · 01',
-        keywords: 'velt windows desktop clipboard ocr electron',
+        hint: 'Prototype · 03',
+        keywords: 'velt windows desktop clipboard ocr ai-assisted spec',
         icon: 'velt',
         run: () => {
           document.getElementById('project-velt')?.scrollIntoView({ behavior: 'smooth' })
@@ -61,8 +85,8 @@ function CommandPaletteDialog({
       {
         id: 'jump-maren',
         label: 'Jump to MAREN',
-        hint: 'Project · 02',
-        keywords: 'maren store apparel ecommerce html css js',
+        hint: 'Prototype · 04',
+        keywords: 'maren concept store apparel ecommerce business rules',
         icon: 'maren',
         run: () => {
           document.getElementById('project-maren')?.scrollIntoView({ behavior: 'smooth' })
@@ -185,6 +209,10 @@ function CommandPaletteDialog({
   const renderIcon = (kind: CommandAction['icon']) => {
     const cls = 'h-4 w-4 shrink-0 text-[#9A9AA6]'
     switch (kind) {
+      case 'marketing':
+        return <BarChart3 className={cls} />
+      case 'excel':
+        return <FileSpreadsheet className={cls} />
       case 'velt':
         return <Terminal className={cls} />
       case 'maren':

@@ -47,7 +47,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
             </MaskedReveal>
 
             <MaskedReveal delay={0.06}>
-              <h1 className="mt-4 text-[38px] font-medium leading-[0.94] tracking-[-0.04em] text-[#F5F5F7] sm:text-[52px]">
+              <h1 className="mt-4 text-[38px] font-medium leading-[1.03] tracking-[-0.035em] text-[#F5F5F7] sm:text-[50px]">
                 {PROFILE.headline}
               </h1>
             </MaskedReveal>
@@ -62,7 +62,7 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <MagneticButton
                   href="#work"
-                  className="inline-flex h-10 items-center justify-center bg-[#F5F5F7] px-5 text-[13px] font-medium tracking-[-0.01em] text-[#060608] transition-colors hover:bg-[#E2E8F0]"
+                  className="inline-flex h-10 items-center justify-center bg-[#F5F5F7] px-5 text-[13px] font-medium tracking-[-0.01em] text-[#060608] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E2E8F0] hover:shadow-[0_10px_28px_-8px_rgba(226,232,240,0.24)]"
                 >
                   Explore selected work
                 </MagneticButton>
@@ -118,6 +118,8 @@ export function HeroSection({ copied, onCopyEmail }: HeroSectionProps) {
                   <img
                     src={PROFILE.portrait.src}
                     alt={PROFILE.portrait.alt}
+                    width={1024}
+                    height={1024}
                     loading="eager"
                     fetchPriority="high"
                     className="h-full w-full object-cover object-top grayscale-[35%] contrast-[1.05] transition-all duration-500 ease-out group-hover:scale-[1.02] group-hover:grayscale-0 group-hover:contrast-100"

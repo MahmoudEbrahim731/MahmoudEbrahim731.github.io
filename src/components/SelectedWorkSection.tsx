@@ -1,4 +1,4 @@
-import { PROJECTS } from '../data/portfolio'
+import { DATA_PROJECTS, PROTOTYPE_PROJECTS } from '../data/portfolio'
 import { CornerCrosshair } from './CornerCrosshair'
 import { MaskedReveal } from './MotionPrimitives'
 import { ProjectCard } from './ProjectCard'
@@ -22,21 +22,52 @@ export function SelectedWorkSection() {
               </p>
               <h2
                 id="work-heading"
-                className="mt-2.5 text-[30px] font-medium leading-[0.95] tracking-[-0.04em] text-[#F5F5F7] sm:text-[36px]"
+                className="mt-2.5 text-[30px] font-medium leading-[1.03] tracking-[-0.035em] text-[#F5F5F7] sm:text-[36px]"
               >
-                From requirements to shipped products.
+                Core analytics &amp; product specs.
               </h2>
             </div>
             <p className="max-w-[38ch] text-[13.5px] leading-[1.55] text-[#9A9AA6]">
-              Two production builds bridging user workflows, business logic, and clean technical execution.
+              Hands-on data audits paired with AI-assisted software prototypes where I owned requirements and QA.
             </p>
           </div>
         </MaskedReveal>
 
-        <div className="mt-12 space-y-10">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+        {/* Part A — Core Data & Business Analysis Case Studies (01, 02) */}
+        <div className="mt-12">
+          <div className="mb-6 flex items-baseline justify-between border-b border-[rgba(255,255,255,0.08)] pb-3">
+            <h3 className="text-[14px] font-medium tracking-[-0.01em] text-[#E2E8F0]">
+              Core Data &amp; Business Analysis Case Studies
+            </h3>
+            <span className="font-mono text-[11px] text-[#71717A]">01 — 02</span>
+          </div>
+
+          <div className="space-y-10">
+            {DATA_PROJECTS.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
+
+        {/* Part B — AI-Assisted Product Prototypes (03, 04) */}
+        <div className="mt-16">
+          <div className="mb-6 border-b border-[rgba(255,255,255,0.08)] pb-4">
+            <div className="flex items-baseline justify-between">
+              <h3 className="text-[14px] font-medium tracking-[-0.01em] text-[#E2E8F0]">
+                AI-Assisted Product Prototypes
+              </h3>
+              <span className="font-mono text-[11px] text-[#71717A]">03 — 04</span>
+            </div>
+            <p className="mt-2 max-w-[68ch] text-[13px] leading-[1.55] text-[#9A9AA6]">
+              Functional software prototypes where I owned requirements engineering, business rules, UX direction, and QA—built using AI-assisted coding workflows.
+            </p>
+          </div>
+
+          <div className="space-y-10">
+            {PROTOTYPE_PROJECTS.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -33,6 +33,7 @@ export interface WorkflowStage {
   id: string
   step: string
   title: string
+  shortRole: string
   summary: string
   detail: string
   artifacts: string[]
@@ -51,20 +52,24 @@ export interface ProjectMetric {
   label: string
 }
 
-export interface ProjectItem {
+export interface CaseStudyItem {
   id: string
   index: string
   title: string
-  version: string | null
+  badge: string
+  version?: string | null
   year: string
   category: string
   summary: string
-  overview: string
-  features: string[]
+  problem: string
+  data: string
+  method: string
+  insights: string[]
   metrics: ProjectMetric[]
   stack: string[]
   previewImage: string
-  previewVideo: string | null
+  previewWidth: number
+  previewHeight: number
   previewAlt: string
   links: ProjectLink[]
 }
@@ -94,7 +99,8 @@ export interface EducationItem {
 export declare const PROFILE: ProfileData
 export declare const NAV_LINKS: NavLinkItem[]
 export declare const WORKFLOW_STAGES: WorkflowStage[]
-export declare const PROJECTS: ProjectItem[]
+export declare const DATA_PROJECTS: CaseStudyItem[]
+export declare const PROTOTYPE_PROJECTS: CaseStudyItem[]
 export declare const TOOL_GROUPS: ToolGroup[]
 export declare const CREDENTIALS: CredentialItem[]
 export declare const EDUCATION: EducationItem

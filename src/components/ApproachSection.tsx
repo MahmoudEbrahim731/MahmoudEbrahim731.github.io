@@ -3,13 +3,13 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { WORKFLOW_STAGES, type WorkflowStage } from '../data/portfolio'
 import { CornerCrosshair } from './CornerCrosshair'
 import { MaskedReveal } from './MotionPrimitives'
-import { SystemsSculpture3D } from './SystemsSculpture3D'
+import { ProcessConstellation3D } from './ProcessConstellation3D'
 
 function WorkflowPulseRail({ animated }: { animated: boolean }) {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 20 260"
+      viewBox="0 0 20 320"
       preserveAspectRatio="none"
       className="pointer-events-none absolute top-4 bottom-4 left-2 h-[calc(100%-2rem)] w-5"
     >
@@ -17,7 +17,7 @@ function WorkflowPulseRail({ animated }: { animated: boolean }) {
         x1="10"
         y1="0"
         x2="10"
-        y2="260"
+        y2="320"
         stroke="rgba(255,255,255,0.10)"
         strokeWidth="1"
       />
@@ -26,12 +26,12 @@ function WorkflowPulseRail({ animated }: { animated: boolean }) {
           x1="10"
           y1="0"
           x2="10"
-          y2="260"
+          y2="320"
           stroke="rgba(226,232,240,0.55)"
           strokeWidth="1.25"
-          strokeDasharray="36 224"
-          animate={{ strokeDashoffset: [260, 0] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: 'linear' }}
+          strokeDasharray="40 280"
+          animate={{ strokeDashoffset: [320, 0] }}
+          transition={{ duration: 3.4, repeat: Infinity, ease: 'linear' }}
         />
       ) : null}
     </svg>
@@ -54,13 +54,13 @@ function WorkflowStageButton({
       aria-selected={isActive}
       onClick={onSelect}
       onMouseEnter={onSelect}
-      className={`group relative w-full border-b border-[rgba(255,255,255,0.08)] py-4 text-left transition-colors last:border-b-0 ${
+      className={`group relative w-full border-b border-[rgba(255,255,255,0.08)] py-3.5 text-left transition-colors last:border-b-0 ${
         isActive ? 'text-[#F5F5F7]' : 'text-[#9A9AA6] hover:text-[#E2E8F0]'
       }`}
     >
       <span
         aria-hidden="true"
-        className={`absolute top-5.5 -left-[25px] flex h-3 w-3 items-center justify-center border transition-colors duration-300 ${
+        className={`absolute top-5 -left-[25px] flex h-3 w-3 items-center justify-center border transition-colors duration-300 ${
           isActive
             ? 'border-[#D4C5B0] bg-[#060608]'
             : 'border-[rgba(255,255,255,0.22)] bg-[#060608]'
@@ -82,7 +82,7 @@ function WorkflowStageButton({
           >
             {stage.step}
           </span>
-          <span className="text-[16px] font-medium tracking-[-0.02em]">
+          <span className="text-[15.5px] font-medium tracking-[-0.02em]">
             {stage.title}
           </span>
         </div>
@@ -96,7 +96,7 @@ function WorkflowStageButton({
         ) : null}
       </div>
 
-      <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#9A9AA6]">
+      <p className="mt-1 text-[13px] leading-[1.55] text-[#9A9AA6]">
         {stage.summary}
       </p>
     </button>
@@ -118,24 +118,24 @@ export function ApproachSection() {
         <CornerCrosshair className="hidden md:block absolute -bottom-[5.5px] -left-[5.5px]" />
         <CornerCrosshair className="hidden md:block absolute -bottom-[5.5px] -right-[5.5px]" />
 
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
           <div>
             <MaskedReveal>
               <p className="font-mono text-[11px] tracking-[0.06em] text-[#71717A]">
-                APPROACH · HOW I WORK
+                APPROACH · BUSINESS ANALYSIS WORKFLOW
               </p>
               <h2
                 id="approach-heading"
-                className="mt-2.5 text-[30px] font-medium leading-[0.95] tracking-[-0.04em] text-[#F5F5F7] sm:text-[36px]"
+                className="mt-2.5 text-[30px] font-medium leading-[1.03] tracking-[-0.035em] text-[#F5F5F7] sm:text-[36px]"
               >
-                From business ambiguity to live execution.
+                Collect, clean, analyze, and decide.
               </h2>
             </MaskedReveal>
 
-            <div className="relative mt-10 pl-9">
+            <div className="relative mt-9 pl-9">
               <WorkflowPulseRail animated={!prefersReduced} />
 
-              <div role="tablist" aria-label="Business Analysis Workflow" className="space-y-2">
+              <div role="tablist" aria-label="Business Analysis Workflow" className="space-y-1">
                 {WORKFLOW_STAGES.map((stage, idx) => (
                   <WorkflowStageButton
                     key={stage.id}
@@ -169,8 +169,11 @@ export function ApproachSection() {
             </div>
           </div>
 
-          <div className="flex justify-center lg:justify-end">
-            <SystemsSculpture3D activeStage={activeStage} className="w-full" />
+          <div className="lg:pt-14">
+            <ProcessConstellation3D
+              activeStage={activeStage}
+              onSelectStage={setActiveStage}
+            />
           </div>
         </div>
       </div>
