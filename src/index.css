@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #060608;
+  --color-surface: #0D0E12;
+  --color-ink: #F5F5F7;
+  --color-silver: #9A9AA6;
+  --color-muted: #71717A;
+  --color-metallic: #E2E8F0;
+  --color-titanium: #D4C5B0;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #060608;
+  --bg-surface: #0D0E12;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-hairline-strong: rgba(255, 255, 255, 0.16);
+  --ink-primary: #F5F5F7;
+  --ink-silver: #9A9AA6;
+  --ink-meta: #71717A;
+  --accent-metallic: #E2E8F0;
+  --accent-titanium: #D4C5B0;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Crisp keyboard focus ring */
+:focus-visible {
+  outline: 1px solid var(--accent-titanium);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
