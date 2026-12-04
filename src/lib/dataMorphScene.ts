@@ -182,15 +182,17 @@ export function createDataMorphScene(): DataMorphAssets {
   camera.position.set(0, 0.65, 6.25)
   camera.lookAt(0, 0, 0)
 
-  // Obsidian & Brushed Silver PBR Lighting
-  const ambient = new THREE.AmbientLight(0x9a9aa6, 0.75)
-  const silverKey = new THREE.DirectionalLight(0xe2e8f0, 2.8)
-  silverKey.position.set(-4.5, 5.5, 5.0)
-  const titaniumRim = new THREE.DirectionalLight(0xd4c5b0, 2.35)
-  titaniumRim.position.set(5.2, -2.8, -3.5)
-  const topHighlight = new THREE.PointLight(0xf5f5f7, 2.8, 18)
-  topHighlight.position.set(1.2, 3.8, 3.6)
-  scene.add(ambient, silverKey, titaniumRim, topHighlight)
+  // Obsidian & Brushed Silver PBR Lighting (tuned for clear separation vs #060608)
+  const ambient = new THREE.AmbientLight(0xb8c0ce, 1.2)
+  const silverKey = new THREE.DirectionalLight(0xe2e8f0, 3.4)
+  silverKey.position.set(-4.5, 5.5, 5.2)
+  const titaniumRim = new THREE.DirectionalLight(0xd4c5b0, 2.95)
+  titaniumRim.position.set(5.2, -2.5, -3.5)
+  const backRim = new THREE.DirectionalLight(0xcbd5e1, 2.1)
+  backRim.position.set(-4.0, -3.5, -4.5)
+  const topHighlight = new THREE.PointLight(0xf5f5f7, 3.6, 20)
+  topHighlight.position.set(1.2, 3.8, 3.8)
+  scene.add(ambient, silverKey, titaniumRim, backRim, topHighlight)
 
   const rootGroup = new THREE.Group()
   scene.add(rootGroup)
@@ -253,7 +255,7 @@ export function createDataMorphScene(): DataMorphAssets {
   const collectMat = new THREE.LineBasicMaterial({
     color: 0xcbd5e1,
     transparent: true,
-    opacity: 0.24,
+    opacity: 0.52,
   })
   disposableGeos.push(collectGeo)
   disposableMats.push(collectMat)
@@ -346,7 +348,7 @@ export function createDataMorphScene(): DataMorphAssets {
     const satWireMat = new THREE.LineBasicMaterial({
       color: idx === 0 ? 0xd4c5b0 : 0xcbd5e1,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.8,
     })
     disposableMats.push(satMat, satWireMat)
 
@@ -434,7 +436,7 @@ export function createDataMorphScene(): DataMorphAssets {
     const wireMat = new THREE.LineBasicMaterial({
       color: spec.peak ? 0xd4c5b0 : 0xcbd5e1,
       transparent: true,
-      opacity: spec.peak ? 0.92 : 0.45,
+      opacity: spec.peak ? 0.94 : 0.58,
     })
     disposableMats.push(mat, wireMat)
 

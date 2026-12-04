@@ -35,7 +35,6 @@ export const WORKFLOW_STAGES = [
     id: 'collect',
     step: '01',
     title: 'Collect',
-    shortRole: 'Gather raw operational tables, stakeholder goals & business rules.',
     summary:
       'Eliciting stakeholder requirements, BPMN process boundaries, and raw transactional data.',
     detail:
@@ -46,7 +45,6 @@ export const WORKFLOW_STAGES = [
     id: 'clean',
     step: '02',
     title: 'Clean',
-    shortRole: 'Normalize dirty strings, resolve join mismatches & verify keys.',
     summary:
       'Profiling nulls, trimming inconsistent text, and enforcing referential integrity.',
     detail:
@@ -57,7 +55,6 @@ export const WORKFLOW_STAGES = [
     id: 'analyze',
     step: '03',
     title: 'Analyze',
-    shortRole: 'Model Star Schemas, SQL aggregations & campaign/channel ROI.',
     summary:
       'Structuring Star Schemas, SQL CTEs/window functions, and DAX KPI measures.',
     detail:
@@ -68,7 +65,6 @@ export const WORKFLOW_STAGES = [
     id: 'decide',
     step: '04',
     title: 'Decide',
-    shortRole: 'Deliver clear executive KPIs & rapid AI-assisted product specs.',
     summary:
       'Translating verified findings into decisions, recommendations, or functional prototypes.',
     detail:

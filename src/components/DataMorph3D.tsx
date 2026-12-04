@@ -156,20 +156,20 @@ export function DataMorph3D({ activeStage, className = '' }: DataMorph3DProps) {
       const wCollect = state.weights[0]
       assets.collectGroup.visible = wCollect > STAGE_SLERP_EPSILON
       assets.collectGroup.scale.setScalar(Math.max(0.001, 0.72 + wCollect * 0.28))
-      assets.collectMat.opacity = wCollect * 0.26
+      assets.collectMat.opacity = wCollect * 0.52
 
       // Stage 02: Clean 3 parallel orthogonal table-grid planes
       const wClean = state.weights[1]
       assets.cleanGroup.visible = wClean > STAGE_SLERP_EPSILON
       assets.cleanGroup.scale.setScalar(Math.max(0.001, wClean))
-      assets.cleanMat.opacity = wClean * 0.32
+      assets.cleanMat.opacity = wClean * 0.58
 
       // Stage 03: Analyze Star Schema Fact Core + 4 orbiting Dimension polyhedra
       const wAnalyze = state.weights[2]
       assets.analyzeGroup.visible = wAnalyze > STAGE_SLERP_EPSILON
       assets.analyzeGroup.scale.setScalar(Math.max(0.001, wAnalyze))
-      assets.factWireMat.opacity = wAnalyze * 0.75
-      assets.starRaysMat.opacity = wAnalyze * 0.42
+      assets.factWireMat.opacity = wAnalyze * 0.85
+      assets.starRaysMat.opacity = wAnalyze * 0.58
       if (assets.analyzeGroup.visible) {
         assets.factCore.rotation.y += dt * 0.32
         assets.factWire.rotation.y = assets.factCore.rotation.y
@@ -199,7 +199,7 @@ export function DataMorph3D({ activeStage, className = '' }: DataMorph3DProps) {
       const wDecide = state.weights[3]
       assets.decideGroup.visible = wDecide > STAGE_SLERP_EPSILON
       assets.decideGroup.scale.setScalar(Math.max(0.001, 0.85 + wDecide * 0.15))
-      assets.decideGridMat.opacity = wDecide * 0.28
+      assets.decideGridMat.opacity = wDecide * 0.48
       assets.kpiBars.forEach((bar, bIdx) => {
         const pulse = !instant ? Math.sin(state.clock * 1.4 + bIdx * 0.6) * 0.025 : 0
         bar.group.scale.y = Math.max(0.001, wDecide * (bar.targetHeight + pulse))
@@ -367,7 +367,7 @@ export function DataMorph3D({ activeStage, className = '' }: DataMorph3DProps) {
   return (
     <div
       ref={wrapperRef}
-      className={`relative h-[400px] w-full border border-[rgba(255,255,255,0.08)] bg-[#0D0E12]/60 select-none lg:h-[460px] ${className}`}
+      className={`relative h-[400px] w-full border border-[rgba(255,255,255,0.08)] bg-[#0D0E12]/60 select-none md:h-[460px] ${className}`}
     >
       <CornerCrosshair className="absolute -top-[5.5px] -left-[5.5px] z-20" />
       <CornerCrosshair className="absolute -top-[5.5px] -right-[5.5px] z-20" />

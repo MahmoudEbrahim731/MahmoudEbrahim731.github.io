@@ -33,7 +33,6 @@ export interface WorkflowStage {
   id: string
   step: string
   title: string
-  shortRole: string
   summary: string
   detail: string
   artifacts: string[]

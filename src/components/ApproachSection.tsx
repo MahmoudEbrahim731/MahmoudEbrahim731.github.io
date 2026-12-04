@@ -118,7 +118,7 @@ export function ApproachSection() {
         <CornerCrosshair className="hidden md:block absolute -bottom-[5.5px] -left-[5.5px]" />
         <CornerCrosshair className="hidden md:block absolute -bottom-[5.5px] -right-[5.5px]" />
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-[1.05fr_0.95fr]">
           {/* Left Column — 4 Clickable Vertical Workflow Rows */}
           <div>
             <MaskedReveal>
